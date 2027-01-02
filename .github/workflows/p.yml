@@ -1,0 +1,13 @@
+on: {push: {branches: [pelepasan-masjid]}}
+permissions: {contents: write}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in $(awk '{print $2}' sha.txt); do cat b/$f.* > $f; done
+          sha256sum -c sha.txt
+          gh release delete masjid-1.6 --repo $GITHUB_REPOSITORY --yes --cleanup-tag || true
+          gh release create masjid-1.6 --repo $GITHUB_REPOSITORY --target main --title "Pelita Muslim Versi Masjid 1.6" --notes "Pemasang Windows dan Linux. Cara memasang: https://pelitamuslim.github.io/masjid/" $(awk '{print $2}' sha.txt)
+        env: {GH_TOKEN: "${{ github.token }}"}
