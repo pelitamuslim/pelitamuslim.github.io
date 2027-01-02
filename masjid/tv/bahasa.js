@@ -1,0 +1,1 @@
+(function(){var b=document.getElementById("bhs"),en=PM.BHS==="en";b&&(b.textContent=en?"BM":"EN",b.setAttribute("aria-label",en?"Bahasa Melayu":"English"),b.onclick=function(){try{localStorage.setItem("pm_bhs",en?"ms":"en")}catch(e){}location.reload()})})();
